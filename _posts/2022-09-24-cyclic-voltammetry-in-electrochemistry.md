@@ -2,13 +2,11 @@
 title: 'Cyclic Voltammetry in Electrochemistry'
 date: 2022-09-24
 permalink: /posts/2022/09/cyclic-voltammetry-in-electrochemistry/
-excerpt: <img src="/images/blogImages/tutorial_2_thumbnail.jpg" width="728">
+excerpt: <img src="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_TOC.svg" width="500" height="300" alt="Cyclic voltammetry tutorial">
 tags:
   - Cyclic Voltammetry
   - Electrochemistry
 ---
-*Updated October 10, 2026.*
-
 There was always a cyclic voltammetry (CV) scan running on the lab computer (remotely controlled by my colleagues) every time I passed by. I got really curious about the cyclic voltammogram, especially why there were two $y$ (current) values corresponding to one $x$ (potential) value. What made me more curious was that my colleagues could show each other the voltammogram and talk science about it. I was too shy to ask how they did it (don't be like me), so I decided to figure it out myself, not only because I was curious but also because, if I wanted to perform photoelectrochemistry experiments on plasmonic nanoparticles someday, I would need to know how CV works and what it can tell me. So I am writing this tutorial to educate myself.
 
 
@@ -38,9 +36,14 @@ where $k_f$ and $k_b$ are the rate constants of forward and backward reactions, 
 
 In most cases, there is a "hill" that reactant A needs to surpass before forming product B even if the reaction is energetically favorable $(\Delta_rG<0)$. The peak of the "hill" is usually represented by a transition state (TS) or activated complex, and we can therefore define activation energies for forward $(E_{a,f})$ and backward $(E_{a,b})$ reactions. This is the basis of the transition state theory (Figure 1).
 
-<p align="center">
-<img src="/images/blogImages/tutorial_2_figure_01.jpg" width="329">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_1.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_1.svg"
+         alt="Energy profile along the reaction coordinate showing the transition state and forward and backward activation energies"
+         width="300" height="220" loading="lazy">
+  </a>
+  <figcaption>Figure 1. Transition state theory: forward and backward activation energies.</figcaption>
+</figure>
 
 [The Arrhenius equation](https://en.wikipedia.org/wiki/Arrhenius_equation) states that the rate constant is related to the activation energy and absolute temperature through
 
@@ -71,9 +74,14 @@ $$\mathrm{Ox_1}+\mathrm{e^-}\rightarrow \mathrm{Red_1}$$
 
 Imagine we are electrons: why do we sometimes flow from A to B and sometimes from B to A? What is the driving force behind that? Well, simply put, we always want to flow to somewhere we feel more comfortable (low potential energy). This is universal regardless of whether it is a homogeneous electron transfer or heterogeneous electron transfer (Figure 2): To reduce $\mathrm{Ox_1}$ to $\mathrm{Red_1}$, the electrons may be injected from another reducing agent $\mathrm{Red_2}$ where the electrons are more uncomfortable (high potential energy) or from an electrode that is purposely maintained at a negative potential.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_2_figure_02.jpg" width="542">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_2.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_2.svg"
+         alt="Electron transfer driven by potential energy differences in homogeneous and heterogeneous electron transfer"
+         width="700" height="280" loading="lazy">
+  </a>
+  <figcaption>Figure 2. Homogeneous and heterogeneous electron transfer.</figcaption>
+</figure>
 
 At this stage, it is important for us to keep this in mind: 1) electrons tend to flow from high energy to low energy, 2) for electrodes, positive potential tends to lower electron energy (electrons are more comfortable), thus preventing electrons from flowing out of the electrode, and *vice versa*.
 
@@ -82,9 +90,14 @@ Diffusion in an Electrochemical Cell
 
 Now we are ready to see what my colleagues usually do in the lab: constructing an electrochemical (EC) cell and performing analysis such as CV. A representative EC cell (3-electrode configuration) is shown in Figure 3. As the name suggests, it contains three electrodes: the working electrode is the one we are primarily interested in as it drives the targeted redox reactions (of either the electrolyte or the electrode itself), the counter electrode is just for circuit connection purposes (it can extract or inject electrons into the electrolyte solution easily), and the reference electrode tells us what the potential of the working electrode is. That is why, when reporting a potential, we usually write *vs. reference electrode*.  
 
-<p align="center">
-<img src="/images/blogImages/tutorial_2_figure_03.jpg" width="663">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_3.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_3.svg"
+         alt="A three-electrode electrochemical cell with working, counter, and reference electrodes"
+         width="700" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 3. A three-electrode electrochemical cell.</figcaption>
+</figure>
 
 There is one key difference between an EC cell and an ordinary electric circuit: the current measured in an EC cell is dictated by the reaction rates of oxidation of $\mathrm{Red}$ (injecting electrons into the electrode) and reduction of $\mathrm{Ox}$ (extracting electrons from the electrode) occurring at the electrode surface, while the current measured in an ordinary electric circuit is determined by the voltage drop and the resistance (Ohm's law). In an EC cell, therefore, the currents depend on the reaction rates, which are further related to the concentrations of $\mathrm{Ox}$ and $\mathrm{Red}$ species and the potential provided by the working electrode (see below). What's important is that besides the reactions that consume or produce redox couples, both $\mathrm{Ox}$ and $\mathrm{Red}$ are subject to diffusion in the EC cell (see inset in Figure 3).
 
@@ -98,9 +111,14 @@ Applied Potential Modifies Activation Energy
 =====
 There is one significant question remaining, that is, how does the applied electric potential alter the PES (or equivalently, the energy profile along the reaction coordinate)? To illustrate this, we can consider a reduction process in which the reactant is $\mathrm{Ox}+\mathrm{e}^-$ (assume it is a one-electron, one-step process) and the electrons are from the working electrode. As we saw, a positive potential tends to lower electron energy while a negative potential raises it, so we can plot three scenarios in Figure 4, wherein the applied electric potential is referenced to the standard (or formal) potential $E^0$ of the redox couple under consideration.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_2_figure_04.jpg" width="672">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_4.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_4.svg"
+         alt="Effect of applied electrode potential on the free energy profile of a reduction reaction"
+         width="700" height="400" loading="lazy">
+  </a>
+  <figcaption>Figure 4. Effect of applied potential on the free energy profile of a reduction.</figcaption>
+</figure>
 
 To avoid confusion, I have replaced activation energy $E_a$ with the free energy of activation $\Delta G$ (they are the same thing here), and the subscripts $c$ and $a$ stand for cathode (where reduction happens) and anode (where oxidation happens), respectively. The lower-left and middle panels of Figure 4 show that if the potential is changed by $\Delta E>0$ to a new value, the relative energy of the electron resident on the electrode changes by $-F\Delta E=-F(E-E^0)$; hence the $\mathrm{Ox}+\mathrm{e^-}$ curve moves down by that amount. Apparently (I hate this word), the barrier for reduction, $\Delta G_c$, has become greater than $\Delta G_c^0$, and the barrier for oxidation, $\Delta G_a$, has become less than $\Delta G_a^0$ by a fraction of the total energy change. Let us call that fraction $1-\alpha$, where $\alpha$, the *transfer coefficient*, can range from zero to unity.<sup>2</sup>
 
@@ -129,9 +147,14 @@ $$C_j=C_i+\lambda(C_{i-1}-2C_i+C_{i+1})$$
 
 where $\lambda=D\Delta t/\Delta x^2$, and the distance (measured from the electrode surface) and time increments, $\Delta x$ and $\Delta t$, come from the point method (Figure 5a). In Figure 5b, we display the potential sweep in one cycle during CV measurement: the working electrode's potential is swept from a high potential to a low potential (or *vice versa*), and then back to its original value. The CV measurement gets its name since during the potential sweep, the current due to redox reactions is measured simultaneously.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_2_figure_05.jpg" width="765">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_5.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_5.svg"
+         alt="Point-method grid for the diffusion simulation and the potential sweep during one CV cycle"
+         width="700" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 5. (a) Point-method simulation grid. (b) Potential sweep during one CV cycle.</figcaption>
+</figure>
 
 The first column represents the concentrations at the electrode surface, which are calculated values discussed below. The boundary conditions are applied in order to use the point method: 1) the last column contains concentrations furthest from the electrode surface and is thus filled with the bulk concentration; 2) the top row of the grid contains concentration values at the start of the simulation, and it is filled with the bulk concentration as well. Eq. 14 is then used to fill the rest of the grid (it should be combined with consumption or production due to redox reactions, otherwise there will be no diffusion and you will fill the grid with bulk conditions everywhere).
 
@@ -162,9 +185,14 @@ Eqs. 19 and 20, along with eq. 14, dictate the whole concentration profile from 
 
 The algorithm is therefore as follows: 1) use eq. 16 to calculate the flux $J_\mathrm{Ox}$, and eq. 18 to convert it to the current (the $y$ values in CV measurement), 2) use eqs. 14, 19, and 20 to update concentration profiles (after $\Delta t$), 3) repeat steps 1 and 2 until the sweep cycle is finished. A typical simulated cyclic voltammogram is shown in Figure 6, along with the concentration profiles of $\mathrm{Ox}$ and $\mathrm{Red}$. [Download sample MATLAB code here](/files/Cyclic_Voltammetry_Simulation.zip).
 
-<p align="center">
-<img src="/images/blogImages/tutorial_2_figure_06.jpg" width="750">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_6.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_2_Figure/tutorial_2_figure_6.svg"
+         alt="Simulated cyclic voltammogram with concentration profiles of Ox and Red"
+         width="700" height="500" loading="lazy">
+  </a>
+  <figcaption>Figure 6. Simulated cyclic voltammogram and concentration profiles of Ox and Red.</figcaption>
+</figure>
 
 Remember what got us here: why are there two $y$ values for one $x$ value? Now we have the answer: it is not like an ordinary circuit where the potential (and resistance) dictates current. In a CV measurement, the current originates from the redox reactions at the electrode surface; its sign depends on the type of reaction (oxidation or reduction), and its magnitude depends on the reaction rate. Therefore, the potential itself is just one parameter that controls the reaction type and rate; other parameters, such as the initial condition in the EC cell and diffusion, also play important roles in determining reaction rates and thus can result in two current values for a single potential value.
 

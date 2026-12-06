@@ -39,3 +39,17 @@
 @import "vendor/font-awesome/brands";
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
+
+/* Tutorial figures: shown at design size (100 px per inch), shrink on narrow screens, never upscale */
+.page__content figure {
+  display: block;
+  margin: 2em auto;
+  text-align: center;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 0.5em;
+  }
+}

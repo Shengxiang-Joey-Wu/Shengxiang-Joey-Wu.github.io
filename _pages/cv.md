@@ -37,16 +37,17 @@ Education
   * Dissertation research: plasmonic metasurfaces, nanophotonics, confocal optical spectroscopy
 * **B.S., Chemistry**, Peking University, Beijing, China, 2015
 
-Publications (13 papers, 5 first-author; 542 citations; h-index 13)
+Publications (14 papers, 6 first-author; 540+ citations; h-index 13)
 ======
 
 First-author publications
 ------
-1. **Wu, S.** & Sheldon, M. T. Mechanisms of photothermalization in plasmonic nanostructures: insights into the steady state. *Annu. Rev. Phys. Chem.* **74**, 521–545 (2023). <a href="/files/Wu-2023-Annual-Review-Physical-Chemistry.pdf" download="Wu-2023-Annual-Review-of-Physical-Chemistry.pdf">Download</a>
-2. **Wu, S.**, Chen, Y. & Gao, S. Plasmonic photocatalysis with nonthermalized hot carriers. *Phys. Rev. Lett.* **129**, 086801 (2022). <a href="/files/Wu-2022-Physical-Review-Letters.pdf" download="Wu-2022-Physical-Review-Letters.pdf">Download</a>
-3. **Wu, S.**, Cheng, O. H.-C., Zhao, B., Hogan, N., Lee, A., Son, D. H. & Sheldon, M. T. The connection between plasmon decay dynamics and the surface enhanced Raman spectroscopy background: inelastic scattering from non-thermal and hot carriers. *J. Appl. Phys.* **129**, 173103 (2021). <a href="/files/Wu-2021-Journal-of-Applied-Physics.pdf" download="Wu-2021-Journal-of-Applied-Physics.pdf">Download</a>
-4. **Wu, S.**, Hogan, N. & Sheldon, M. T. Hot electron emission in plasmonic thermionic converters. *ACS Energy Lett.* **4**, 2508–2513 (2019). <a href="/files/Wu-2019-ACS-Energy-Letters.pdf" download="Wu-2019-ACS-Energy-Letters.pdf">Download</a>
-5. **Wu, S.** & Sheldon, M. T. Optical power conversion via tunneling of plasmonic hot carriers. *ACS Photonics* **5**, 2516–2523 (2018). <a href="/files/Wu-2018-ACS-Photonics.pdf" download="Wu-2018-ACS-Photonics.pdf">Download</a>
+1. **Wu, S.**, Suo, S., Ghorai, N., Tangen, I., Meng, J. & Lian, T. Plasmonic hot carrier-driven chemistry revealed by dual Raman thermometry. *ACS Nano* **20**, 31728–31734 (2026).
+2. **Wu, S.** & Sheldon, M. T. Mechanisms of photothermalization in plasmonic nanostructures: insights into the steady state. *Annu. Rev. Phys. Chem.* **74**, 521–545 (2023). <a href="/files/Wu-2023-Annual-Review-Physical-Chemistry.pdf" download="Wu-2023-Annual-Review-of-Physical-Chemistry.pdf">Download</a>
+3. **Wu, S.**, Chen, Y. & Gao, S. Plasmonic photocatalysis with nonthermalized hot carriers. *Phys. Rev. Lett.* **129**, 086801 (2022). <a href="/files/Wu-2022-Physical-Review-Letters.pdf" download="Wu-2022-Physical-Review-Letters.pdf">Download</a>
+4. **Wu, S.**, Cheng, O. H.-C., Zhao, B., Hogan, N., Lee, A., Son, D. H. & Sheldon, M. T. The connection between plasmon decay dynamics and the surface enhanced Raman spectroscopy background: inelastic scattering from non-thermal and hot carriers. *J. Appl. Phys.* **129**, 173103 (2021). <a href="/files/Wu-2021-Journal-of-Applied-Physics.pdf" download="Wu-2021-Journal-of-Applied-Physics.pdf">Download</a>
+5. **Wu, S.**, Hogan, N. & Sheldon, M. T. Hot electron emission in plasmonic thermionic converters. *ACS Energy Lett.* **4**, 2508–2513 (2019). <a href="/files/Wu-2019-ACS-Energy-Letters.pdf" download="Wu-2019-ACS-Energy-Letters.pdf">Download</a>
+6. **Wu, S.** & Sheldon, M. T. Optical power conversion via tunneling of plasmonic hot carriers. *ACS Photonics* **5**, 2516–2523 (2018). <a href="/files/Wu-2018-ACS-Photonics.pdf" download="Wu-2018-ACS-Photonics.pdf">Download</a>
 
 Co-authored publications
 ------

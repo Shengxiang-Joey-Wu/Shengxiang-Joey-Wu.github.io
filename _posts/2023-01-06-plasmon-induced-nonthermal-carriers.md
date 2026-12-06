@@ -4,13 +4,11 @@ date: 2023-01-06
 permalink: /posts/2023/01/calculating-plasmon-induced-hot-carriers-from-scratch/
 redirect_from:
   - /posts/2023/01/plasmon-induced-nonthermal-carriers/
-excerpt: <img src="/images/blogImages/tutorial_3_thumbnail.jpg" width="598">
+excerpt: <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_TOC.svg" width="500" height="300" alt="Plasmon-induced hot carriers tutorial">
 tags:
   - Plasmonics
   - Nonthermal Carriers
 ---
-*Updated October 10, 2026.*
-
 In the previous [tutorial](/posts/2022/09/plasmonic-nanostructures-from-resonance-to-hot-carriers/), I mentioned that the nonradiative damping of surface plasmons was historically viewed as a loss in the field of nanophotonics;<sup>1</sup> however, it is now a popular topic in the community of photocatalysis and photochemistry: chemists have realized that the "losses", if managed properly, can be turned into advantages to drive (uphill) chemical reactions and can even demonstrate certain bond selectivity that is not accessible by thermal means. 
 
 The advantages are associated with energetic nonthermal or hot carriers that are generated after nonradiative damping of surface plasmons; it would therefore be useful if one could predict the energy distribution of nonthermal carriers for a given plasmonic nanoparticle. Indeed, there are multiple ways to perform such calculations, ranging from free-electron models<sup>2, 3</sup> to more rigorous treatments based on density functional theory (DFT).<sup>4, 5</sup> 
@@ -109,9 +107,14 @@ $$\vert a_s(t)\vert^2=4\vert H'_{sn}\vert^2\sin^2(\frac{\omega_{sn}t}{2})/(\hbar
 
 Here, we've defined $\Delta E=E_s-E_n=\omega_{sn}\hbar$. Let us further define a function $D_t(\Delta E)\equiv4\sin^2(\frac{\Delta Et}{2\hbar})/(\Delta E)^2$ and plot $D_t(\Delta E)$ vs. $\Delta E$ to visualize its properties (Figure 1).
 
-<p align="center">
-<img src="/images/blogImages/tutorial_3_figure_01.jpg" width="331">
-</p>  
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_1.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_1.svg"
+         alt="Plot of the function D_t versus energy difference, peaked at zero"
+         width="350" height="200" loading="lazy">
+  </a>
+  <figcaption>Figure 1. The function D<sub>t</sub>(ΔE) vs. ΔE.</figcaption>
+</figure>
 
 Figure 1 shows that $D_t(\Delta E)$ has large values only for $-2\pi\hbar/t<\Delta E<2\pi\hbar/t$, where the maximum $D_t(0)=t^2/\hbar^2$ increases rapidly with time. Furthermore, since $\int_{-\infty}^\infty D_t(x)\mathrm{d}x=2\pi t/\hbar$, we define another function
 
@@ -135,9 +138,14 @@ Eq. 20 is indeed the well-known Fermi's golden rule.
 
 So far, we've only considered the constant perturbation, that is, $H'$ is independent of time once it is turned on. Now we consider the interaction with an oscillating perturbation turned on at time $t_0=0$ (Figure 2). The results will be used to describe how a light field induces transitions in a system through dipole interactions.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_3_figure_02.jpg" width="458">
-</p>  
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_2.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_2.svg"
+         alt="An oscillating perturbation turned on at time zero"
+         width="450" height="250" loading="lazy">
+  </a>
+  <figcaption>Figure 2. An oscillating perturbation turned on at <i>t</i><sub>0</sub> = 0.</figcaption>
+</figure>
 
 Again, we want to know the rate of transition between states $n$ and $s$. Here, we treat the light field classically:
 
@@ -158,9 +166,14 @@ The first term in eq. 24 is *absorption*, and the second is *stimulated emission
 
 Notice that the terms in eq. 24 are only significant when $\omega\approx\pm\omega_{sn}$, that is, a matching of the frequency of the harmonic interaction with the transition energy between quantum states (Figure 3).
 
-<p align="center">
-<img src="/images/blogImages/tutorial_3_figure_03.jpg" width="412">
-</p>  
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_3.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_3.svg"
+         alt="Resonant absorption and emission when the perturbation frequency matches the transition frequency"
+         width="400" height="200" loading="lazy">
+  </a>
+  <figcaption>Figure 3. Transitions occur when ω ≈ ±ω<sub>sn</sub>.</figcaption>
+</figure>
 
 We first analyze the absorption part:
 
@@ -278,9 +291,14 @@ $$j_l(x)=(-x)^l(\frac{1}{x}\frac{d}{dx})^l\frac{\sin{x}}{x},\qquad y_l(x)=-(-x)^
 
 Instead of an infinite potential well, as quantum chemistry textbooks usually consider, here we consider a more realistic scenario (Figure 4), that is, the potential inside the spherical nanoparticles, of radius $r_0$ (labeled $R$ in Figure 4), has a finite value $V_0$, and the potential outside the nanoparticle is $0$ (vacuum level).
 
-<p align="center">
-<img src="/images/blogImages/tutorial_3_figure_04.jpg" width="400">
-</p>  
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_4.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_4.svg"
+         alt="Finite spherical potential well of depth V0 and radius R"
+         width="400" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 4. Finite spherical potential well of a nanosphere.</figcaption>
+</figure>
 
 Note that $V_0$ is negative here, and the bound states we are looking for have energies $V_0<E<0$. From eq. 46, one may write down the wavefunction inside the nanosphere, which is $\psi_\mathrm{in}=j_l(kr)$ with $k=\sqrt{\frac{2m(E-V_0)}{\hbar^2}}$. Outside the sphere the potential is $0$ and $E<0$, so the wavefunction must decay with distance: $\psi_\mathrm{out}=k_l(\kappa r)$ with $\kappa=\sqrt{\frac{-2mE}{\hbar^2}}$, where $k_l(x)$ is the modified spherical Bessel function of the second kind. It is purely real, and it is equivalent (up to a constant factor) to the spherical Hankel function of the first kind, $h_l(x)=j_l(x)+iy_l(x)$, evaluated at the imaginary argument $i\kappa r$.
 
@@ -298,15 +316,25 @@ $$k\frac{j_l'(kr)}{j_l(kr)}\bigg\rvert_{r=r_0}-\kappa\frac{k_l'(\kappa r)}{k_l(\
 
 Then the allowed energy (implicitly included in $k$ and $\kappa$) can be found by searching for the roots of eq. 49. We can repeat this procedure for all possible $l$, and Figure 5a summarizes these results for a $D=25\;\mathrm{nm}$ silver sphere. Furthermore, we can also visualize the broadened density of states (DOS), as shown in Figure 5b; it matches well with the three-dimensional free-electron-gas models in solid-state physics as expected.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_3_figure_05.jpg" width="683">
-</p>  
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_5.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_5.svg"
+         alt="Allowed energy states and broadened density of states for a 25 nm silver nanosphere"
+         width="700" height="250" loading="lazy">
+  </a>
+  <figcaption>Figure 5. (a) Allowed states and (b) broadened density of states for a 25 nm Ag nanosphere.</figcaption>
+</figure>
 
 The parameter $V_0$ is crucial since it determines the material's work function. For the $D=25\;\mathrm{nm}$ Ag nanosphere in Figures 5 and 6, we choose $V_0=-10.04\;\mathrm{eV}$ to ensure the correct work function ($\sim4.5\;\mathrm{eV}$).  For a wavefunction to be well-behaved, we require it to be normalized, $\int_{-\infty}^\infty \psi^*\psi\mathrm{d}\tau=1$. After normalization, we can pick three random state wavefunctions of the same $D=25\;\mathrm{nm}$ sphere (Figure 6) to visualize that the boundary conditions are fulfilled. As shown in Figure 6, the wavefunctions we found are indeed continuous and smooth across the interface (solid line for inside the sphere, and dashed line for outside the sphere).
 
-<p align="center">
-<img src="/images/blogImages/tutorial_3_figure_06.jpg" width="420">
-</p>  
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_6.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_6.svg"
+         alt="Three example wavefunctions of a 25 nm silver nanosphere satisfying the boundary conditions"
+         width="400" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 6. Example wavefunctions of a 25 nm Ag nanosphere.</figcaption>
+</figure>
 
 Nonthermal Carrier Generation
 =====
@@ -329,9 +357,14 @@ where $l_\mathrm{min}$ is the smaller of $l_f$ and $l_i$. Note the selection rul
 
 **Finally**, we can put everything together and evaluate the transition probability per unit time (equivalently, the excitation rate) using eq. 32, this time for a $D=15\;\mathrm{nm}$ silver nanosphere (Figure 7). For comparison, we also show the results from ref. 2 alongside. 
 
-<p align="center">
-<img src="/images/blogImages/tutorial_3_figure_07.jpg" width="611">
-</p>  
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_7.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_3_Figure/tutorial_3_figure_7.svg"
+         alt="Calculated plasmon-induced hot carrier generation rates for a 15 nm silver nanosphere compared with reference results"
+         width="700" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 7. Hot carrier generation in a 15 nm Ag nanosphere, compared with ref. 2.</figcaption>
+</figure>
 
 Note: the axes of Figure 7 are labeled "hot carriers", following the terminology of ref. 2. The carriers calculated here are the *nonthermal* carriers in the sense of the [previous tutorial](/posts/2022/09/plasmonic-nanostructures-from-resonance-to-hot-carriers/): they are generated directly by plasmon decay and have not yet relaxed into a Fermi–Dirac-like distribution. Much of the literature uses the two terms interchangeably.
 

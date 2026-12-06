@@ -4,7 +4,7 @@ date: 2023-07-01
 permalink: /posts/2023/07/mie-scattering-of-gold-nanospheres-lumerical-fdtd-and-comsol-vs-mie-theory/
 redirect_from:
   - /posts/2023/07/numerical-modeling-of-mie-scattering/
-excerpt: <img src="/images/blogImages/tutorial_4_thumbnail.jpg" width="591">
+excerpt: <img src="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_TOC.svg" width="500" height="350" alt="Mie scattering modeling tutorial">
 tags:
   - Mie Scattering
   - Lumerical FDTD
@@ -12,8 +12,6 @@ tags:
   - Finite Element Method
   - Finite-Difference Time-Domain Method
 ---
-*Updated October 10, 2026.*
-
 After I chose plasmonic nanoparticles as my research field back in 2015, the first thing my advisor asked me to do was to reproduce the Mie scattering of gold nanoparticles using Lumerical FDTD, a numerical solver developed by Lumerical Inc., which was acquired by Ansys in 2020, the year I graduated. It was the first time I realized the power of modeling or simulation. Since then I have enjoyed comparing things, e.g., comparing theory with experiment, comparing different theories or methods. I have now used Lumerical FDTD (sorry Ansys, I still prefer to call it Lumerical FDTD) for more than seven years. I have also been modeling nanophotonics problems with COMSOL Multiphysics, another popular numerical solver, for a long time, yet I still think it is a great exercise to look at this problem, namely, Mie scattering of plasmonic nanoparticles, the phenomenon that makes plasmonic nanoparticles colorful and interesting in nanophotonics and photocatalysis. In this tutorial, I will walk you through the modeling process and we will compare our modeling result with the analytical solution, Mie theory.
 
 Mie Theory
@@ -58,9 +56,14 @@ in which $\varepsilon$ is the electric permittivity, $\mu$ is the magnetic perme
 
 Materials and objects of interest are generally placed into the Yee grids (Figure 1) and assigned constitutive material parameters based on the cell location. [Central differencing](https://en.wikipedia.org/wiki/Finite_difference) is then used to approximate the time and spatial partial derivatives in eqs. 5 and 6. Truncating the Taylor series expansions of the field components yields a second-order accurate scheme in both space and time. The resulting time-domain fields can then be converted into the frequency or wavelength domain through the Fourier transform.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_4_figure_01.jpg" width="410">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_1.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_1.svg"
+         alt="Yee grid cell with staggered electric and magnetic field components"
+         width="400" height="350" loading="lazy">
+  </a>
+  <figcaption>Figure 1. The Yee grid.</figcaption>
+</figure>
 
 Since we are interested in the absorption and scattering of electromagnetic waves by spherical nanoparticles, we need to introduce a source in our simulation. There are numerous source options for an FDTD model: hard, soft, resistive voltage, and plane wave sources. In our case, we select plane waves as our source, and in particular, we will model the plane waves from a distant source using the total-field scattered-field formulation.
 
@@ -68,9 +71,14 @@ $$\mathbf{E}=\mathbf{E}_\mathrm{total}=\mathbf{E}_\mathrm{background}+\mathbf{E}
 
 It turns out that this special plane wave source is a built-in source in Lumerical FDTD: the *TFSF* source (Figure 2).
 
-<p align="center">
-<img src="/images/blogImages/tutorial_4_figure_02.jpg" width="551">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_2.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_2.svg"
+         alt="Total-field scattered-field (TFSF) source in Lumerical FDTD"
+         width="400" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 2. The TFSF source in Lumerical FDTD.</figcaption>
+</figure>
 
 In addition to the objects (materials), grids, and sources, we need appropriate **boundary conditions** in any numerical simulation. For instance, *perfect electric conductor* (PEC) and *perfect magnetic conductor* (PMC) reflect electromagnetic waves and can be very useful to take advantage of certain types of symmetries in simulation. *Periodic boundary conditions* (PBCs), such as Bloch boundary conditions, are useful when modeling periodic structures, e.g., metasurfaces. And *absorbing* or *radiation boundary conditions* are suitable for open-region problems to avoid infinite simulation regions and to minimize spurious reflections along the outer boundaries of the grid. Among many absorbing boundary conditions, the **perfectly matched layer** (PML) is the most popular one because of its overall efficiency and robustness, and we will use it in our Mie scattering simulation. And guess what, the PML boundary conditions are the default boundary conditions once we add an FDTD region in Lumerical FDTD.
 
@@ -84,9 +92,14 @@ $$\sigma=\frac{P}{I_0}=\frac{1}{I_0}\int\int(\mathbf{n}\cdot\mathbf{S})dA.$$
 
 Seems complicated? Don't worry, it turns out that Lumerical FDTD has many built-in functions and even analysis groups to help us out. For instance, the ```transmission``` script command can be applied to a power monitor (an object we can place in Lumerical FDTD) to get the amount of power transmitted through it. And the built-in **Cross section** analysis group consists of six power monitors enclosing a region and analyzing the net power flowing into or out of that enclosed region (Figure 3). Note that for absorption the output cross-section is a negative quantity but it is just due to the convention used in Lumerical FDTD. So we just need to put one Cross section analysis group inside the TFSF source to capture the absorption cross-section, and put another outside the TFSF source, where only the scattered field is present (Figure 2), to calculate the scattering cross-section.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_4_figure_03.jpg" width="537">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_3.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_3.svg"
+         alt="Cross section analysis group of six power monitors enclosing a nanosphere"
+         width="700" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 3. The cross section analysis group.</figcaption>
+</figure>
 
 Therefore, the procedure for setting up a Lumerical FDTD simulation of Mie scattering is:
 
@@ -107,9 +120,14 @@ The finite element method (FEM) is another numerical method that is used to solv
 
 Before we dive into the modeling process in COMSOL Multiphysics, let’s look at a one-dimensional problem of electrostatics (Figure 4) to get a better understanding of FEM. As shown in Figure 4, we are curious about the spatial profile of electric potential $V$ between two parallel conducting plates separated by a distance $d$. We divide the geometry into $N_e$ elements (segments), which gives $N_n=N_e+1$ nodes. The left plate (node 1) is maintained at a fixed potential $V_1 =V_0$, while the right plate (the last node, labeled $V_n$ in Figure 4) is grounded, $V_n = 0\;\mathrm{V}$. To complete the physical picture, let’s say the medium between the two plates is nonmagnetic with a dielectric constant $\varepsilon_r$ and a uniform electron volume charge density $\rho_v=-\rho_0$ is also present in the medium.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_4_figure_04.jpg" width="467">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_4.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_4.svg"
+         alt="One-dimensional finite element discretization of the potential between two parallel plates"
+         width="500" height="200" loading="lazy">
+  </a>
+  <figcaption>Figure 4. 1D finite element model of the potential between parallel plates.</figcaption>
+</figure>
 
 The (partial) differential equation associated with the above problem is Poisson’s equation:
 
@@ -170,8 +188,13 @@ Comparison
 
 Figure 5 summarizes the results from analytical solutions (solid lines), solutions from COMSOL Multiphysics (filled circles), and solutions from Lumerical FDTD (empty squares). As expected, both numerical results match well with the analytical solution. In terms of physics, we see that the absorption process dominates in small nanospheres while the scattering process is much more prominent for larger nanoparticles. This suggests that people should use small nanoparticles to harness plasmonic hot carriers, an intermediate stage during the absorption process.
 
-<p align="center">
-<img src="/images/blogImages/tutorial_4_figure_05.jpg" width="590">
-</p>
+<figure>
+  <a href="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_5.svg" target="_blank" title="Open full size">
+    <img src="/images/Tutorial_Figures/Tutorial_4_Figure/tutorial_4_figure_5.svg"
+         alt="Absorption and scattering cross sections of gold nanospheres from Mie theory, COMSOL, and Lumerical FDTD"
+         width="700" height="300" loading="lazy">
+  </a>
+  <figcaption>Figure 5. Mie theory (lines), COMSOL (filled circles), and Lumerical FDTD (empty squares).</figcaption>
+</figure>
 
 Remember the one thing I hadn’t told you: the optical constants I used in Lumerical FDTD. To get a better comparison, I exported the optical constants of gold that I used in COMSOL Multiphysics and imported them into Lumerical FDTD and the Mie calculation. Otherwise, the tiny difference in optical constants used in different approaches might result in slight discrepancies in the end.

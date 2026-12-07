@@ -3,8 +3,9 @@ main:
   - title: "CV"
     url: /cv/
 
-  - title: "Projects"
-    url: /portfolio/
+  # Hidden until the Projects page has content; uncomment to show it again
+  # - title: "Projects"
+  #   url: /portfolio/
         
   - title: "Tutorials"
     url: /year-archive/
